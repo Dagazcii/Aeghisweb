@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AegisBot · Protege tu servidor de Discord</title>
+<meta name="description" content="Moderación, seguridad y comunidad para tu servidor de Discord.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3ecd9;--paper:#fbf7ec;--ink:#1d1812;--red:#e0242c;--display:"Archivo Black","Arial Black",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+header,main,footer{max-width:960px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+h1,h2,h3,.marca{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.1}
+h1{font-size:40px;margin:0 0 16px}h2{font-size:24px;margin:0 0 8px}h3{font-size:16px;margin:16px 0 8px}
+a{color:var(--ink)}
+.btn{display:inline-block;margin:0 8px 8px 0;padding:8px 16px;border:2px solid var(--ink);border-radius:4px;background:var(--red);color:#fff;font-family:var(--display);text-transform:uppercase;text-decoration:none;box-shadow:0 4px 16px rgba(29,24,18,.12)}
+.btn.sec{background:var(--paper);color:var(--ink)}
+section{display:flex;flex-wrap:wrap;gap:32px;align-items:center;padding:32px 0;border-top:2px solid var(--ink)}
+section:first-child{border:0}section.inv{flex-direction:row-reverse}section.lista{display:block}
+.col{flex:1 1 280px}
+.chat{flex:1 1 256px;background:var(--paper);border:2px solid var(--ink);border-radius:24px;padding:16px;box-shadow:0 8px 32px rgba(29,24,18,.12)}
+.chat b:first-child{color:var(--red)}
+.btn[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><span class="marca">AegisBot</span><span><button class="btn sec" id="idioma" type="button">EN</button><a class="btn sec panel" href="#">Panel</a></span></header>
+<main>
+<section>
+  <div class="col"><h1>Tu servidor, protegido</h1><p>Moderación, seguridad y comunidad en un solo bot. Se configura desde el panel web.</p>
+  <a class="btn invitar" href="#" hidden>Añadir a Discord</a><a class="btn sec panel" href="#">Abrir el panel</a></div>
+  <div class="chat"><b>AegisBot</b> · ejemplo<h3>Simulacro de seguridad</h3>PASARÍA · Inundación de spam<br>Activa antispam o automod.</div>
+</section>
+<section>
+  <div class="col"><h2>Sabe lo que te falta</h2><p>Con <b>/proteccion simulacro</b> ves qué ataques pasarían hoy, sin enviar nada real.</p></div>
+  <div class="chat"><b>AegisBot</b> · ejemplo<h3>Salud del servidor</h3>Entradas · Salidas · Sanciones · Puntos débiles</div>
+</section>
+<section class="inv">
+  <div class="col"><h2>Alertas entre servidores</h2><p>Si cuentas nuevas repiten un enlace en varios servidores con alertas, te avisa.</p></div>
+  <div class="chat"><b>AegisBot</b> · ejemplo<h3>Posible ataque coordinado</h3>Revisa antes de sancionar.</div>
+</section>
+<section>
+  <div class="col"><h2>Todo desde el panel</h2><p>Entra con tu cuenta de Discord y configura tu servidor. Nunca te pediremos tu contraseña.</p></div>
+  <div class="chat"><b>AegisBot</b> · ejemplo<h3>/panel</h3>Seguridad · Logs · Tickets · Bienvenida</div>
+</section>
+<section class="lista">
+  <h2>Todo lo que hace</h2>
+  <h3>Moderación</h3>Ban, kick, mute, warns con sanción automática, casos y limpieza de canales.
+  <h3>Protección</h3>Antiraid, antinuke, antispam, filtro de palabras, bloqueo y alerta de cuentas nuevas.
+  <h3>Red de reportes</h3>Reportes revisados y compartidos entre servidores.
+  <h3>Comunidad</h3>Bienvenida, presentación, rol automático, sugerencias, tickets y confesiones.
+  <h3>Utilidades</h3>Información de miembros, clima, auditoría de canales privados y juegos gratis.
+</section>
+<section class="lista">
+  <h2>Empieza en 3 pasos</h2>
+  <ol><li>Añade el bot a tu servidor.</li><li>Sube su rol por encima de los miembros que va a moderar.</li><li>Configúralo desde el panel.</li></ol>
+  <a class="btn invitar" href="#" hidden>Añadir a Discord</a><a class="btn sec panel" href="#">Abrir el panel</a>
+</section>
+</main>
+<footer>AegisBot</footer>
+<script>
+// Cambia estos dos datos
+const CLIENT_ID = "1477039037566029987";  // ID de la aplicación (Discord Developer Portal)
+const PANEL = "https://aegisbot.apps.bot-hosting.cloud";
+
+document.querySelectorAll(".panel").forEach(a => a.href = PANEL);
+if (/^\d+$/.test(CLIENT_ID)) document.querySelectorAll(".invitar").forEach(a => {
+  a.href = "https://discord.com/oauth2/authorize?client_id=" + CLIENT_ID + "&scope=bot+applications.commands&permissions=1100317060310";
+  a.hidden = false;
+});
+// Idioma: recuerda la elección; si no hay, usa el del navegador
+const EN = {"AegisBot · Protege tu servidor de Discord": "AegisBot · Protect your Discord server", "Panel": "Dashboard", "Tu servidor, protegido": "Your server, protected", "Moderación, seguridad y comunidad en un solo bot. Se configura desde el panel web.": "Moderation, security and community in one bot. Set it up from the web dashboard.", "Añadir a Discord": "Add to Discord", "Abrir el panel": "Open dashboard", "· ejemplo": "· example", "Simulacro de seguridad": "Security drill", "PASARÍA · Inundación de spam": "WOULD PASS · Spam flood", "Activa antispam o automod.": "Enable antispam or automod.", "Sabe lo que te falta": "Knows what you’re missing", "Con": "With", "ves qué ataques pasarían hoy, sin enviar nada real.": "you see which attacks would get through, without sending anything.", "Salud del servidor": "Server health", "Entradas · Salidas · Sanciones · Puntos débiles": "Joins · Leaves · Sanctions · Weak points", "Alertas entre servidores": "Cross-server alerts", "Si cuentas nuevas repiten un enlace en varios servidores con alertas, te avisa.": "If new accounts repeat a link across servers with alerts on, you get notified.", "Posible ataque coordinado": "Possible coordinated attack", "Revisa antes de sancionar.": "Review before punishing.", "Todo desde el panel": "Everything from the dashboard", "Entra con tu cuenta de Discord y configura tu servidor. Nunca te pediremos tu contraseña.": "Sign in with Discord and set up your server. We never ask for your password.", "Seguridad · Logs · Tickets · Bienvenida": "Security · Logs · Tickets · Welcome", "Todo lo que hace": "Everything it does", "Moderación": "Moderation", "Ban, kick, mute, warns con sanción automática, casos y limpieza de canales.": "Ban, kick, mute, warnings with automatic penalties, cases and channel cleanup.", "Protección": "Protection", "Antiraid, antinuke, antispam, filtro de palabras, bloqueo y alerta de cuentas nuevas.": "Anti-raid, anti-nuke, anti-spam, word filter, lockdown and new-account alerts.", "Red de reportes": "Report network", "Reportes revisados y compartidos entre servidores.": "Reviewed reports shared between servers.", "Comunidad": "Community", "Bienvenida, presentación, rol automático, sugerencias, tickets y confesiones.": "Welcome, introductions, auto role, suggestions, tickets and confessions.", "Utilidades": "Utilities", "Información de miembros, clima, auditoría de canales privados y juegos gratis.": "Member info, weather, private-channel audit and free games.", "Empieza en 3 pasos": "Start in 3 steps", "Añade el bot a tu servidor.": "Add the bot to your server.", "Sube su rol por encima de los miembros que va a moderar.": "Move its role above the members it will moderate.", "Configúralo desde el panel.": "Set it up from the dashboard."};
+const textos = [];
+const w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
+while (w.nextNode()) {
+  const n = w.currentNode, t = n.nodeValue.trim();
+  if (EN[t]) textos.push([n, n.nodeValue, n.nodeValue.replace(t, EN[t])]);
+}
+function poner(l) {
+  textos.forEach(([n, es, en]) => n.nodeValue = l === "en" ? en : es);
+  document.documentElement.lang = l;
+  document.getElementById("idioma").textContent = l === "en" ? "ES" : "EN";
+}
+let idioma = navigator.language.startsWith("es") ? "es" : "en";
+try { idioma = localStorage.getItem("idioma") || idioma; } catch (e) {}
+document.getElementById("idioma").onclick = () => {
+  idioma = idioma === "en" ? "es" : "en";
+  try { localStorage.setItem("idioma", idioma); } catch (e) {}
+  poner(idioma);
+};
+poner(idioma);
+</script>
+</body>
+</html>
